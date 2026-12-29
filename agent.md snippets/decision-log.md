@@ -1,0 +1,1 @@
+While coding, immediately append every decision I didn’t explicitly specify to the project’s `decisions.md` (one line per decision, time/who/what/why). Stop scope drift. Immediately flag extras, omissions and refusals. Separate policy from assumptions.
