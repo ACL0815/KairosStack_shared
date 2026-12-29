@@ -1,6 +1,6 @@
 # KairosStack Shared
 
-Zwei deutschsprachige Skills für die Arbeit mit KI-Agenten. Sie helfen dabei, einen Auftrag zu klären oder mehrere Produktideen zu priorisieren.
+Vier deutschsprachige Skills für die Arbeit mit KI-Agenten. Sie helfen dir, Aufträge zu klären, Produktideen zu priorisieren, Codeänderungen zu prüfen und im Web zu recherchieren.
 
 ## Welcher Skill passt?
 
@@ -14,9 +14,19 @@ Zwei deutschsprachige Skills für die Arbeit mit KI-Agenten. Sie helfen dabei, e
 
 Die Abstimmung simuliert Nutzerurteile. Für den vollständigen Ablauf braucht die Sitzung Zugriff auf die Agentendelegation in T3 Code und die gewählten Modelle. Der [Helfer für Stimmzettel und Auszählung](skills/produktvotum_ACL/scripts/vote.py) nutzt nur die Python-3-Standardbibliothek.
 
+[**terra-code-intelligence**](skills/terra-code-intelligence/SKILL.md) verfolgt Aufrufketten, grenzt Fehler ein und prüft die Lösung am laufenden Programm mit denselben Eingaben wie vor der Änderung.
+
+> $terra-code-intelligence Beim erneuten Speichern entsteht manchmal ein Duplikat. Stelle den Fehler nach, behebe die Ursache und sichere den Fall mit einem Regressionstest ab.
+
+[**terra-web-research**](skills/terra-web-research/SKILL.md) beantwortet einfache Fragen direkt. Bei strittigen Aussagen prüft der Skill Originalquellen und Gegenbelege. Mehrere Berichte über dieselbe Studie zählen als ein Beleg.
+
+> $terra-web-research Welche Belege gibt es dafür, dass kürzere Formulare die Abschlussquote erhöhen? Prüfe, welche Studien sich auf unseren Bestellablauf übertragen lassen.
+
+Beide Terra-Skills arbeiten allein, bis du ausdrücklich Unteragenten anforderst. Für die Delegation in T3 Code nutzen sie GPT-6.1 Terra mit `xhigh` und Fast (`serviceTier: "priority"`).
+
 ## Installation
 
-Kopiere den gewünschten Unterordner aus [skills](skills/) vollständig in das persönliche Skill-Verzeichnis deiner CLI. Behalte den Ordnernamen einschließlich `_ACL` bei.
+Kopiere den gewünschten Unterordner aus [skills](skills/) vollständig in das persönliche Skill-Verzeichnis deiner CLI. Behalte den Ordnernamen unverändert bei.
 
 | CLI | Zielverzeichnis | Beispielaufruf |
 | --- | --- | --- |
@@ -24,4 +34,4 @@ Kopiere den gewünschten Unterordner aus [skills](skills/) vollständig in das p
 | Claude Code | `~/.claude/skills/` | `/direction-griller_ACL` |
 | Antigravity | `~/.gemini/config/skills/` | `/direction-griller_ACL` |
 
-Öffne eine neue Sitzung und prüfe die Skill-Auswahl. Für die Abstimmung verwende entsprechend `$produktvotum_ACL` oder `/produktvotum_ACL`.
+Öffne eine neue Sitzung und prüfe die Skill-Auswahl. Ersetze im Beispielaufruf `direction-griller_ACL` durch den gewünschten Ordnernamen.
