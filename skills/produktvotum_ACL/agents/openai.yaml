@@ -1,0 +1,4 @@
+interface:
+  display_name: "Produktvotum_ACL"
+  short_description: "Produktideen sammeln und unabhängig gewichten"
+  default_prompt: "Starte $produktvotum_ACL für das aktuelle Produkt mit drei Ideengebern und drei neuen Abstimmenden aus meiner kombinierten ENTP-, Shaper-, Critic- und Innovator-Perspektive."
